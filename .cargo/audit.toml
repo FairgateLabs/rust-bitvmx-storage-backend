@@ -6,4 +6,11 @@ ignore = [
     # We only use age's scrypt (passphrase) identity, not the elliptic-curve code.
     # Remove once age publishes a release on the newer RustCrypto stack.
     "RUSTSEC-2026-0387",
+
+    # age 0.12 -> x25519-dalek 2 requires curve25519-dalek 4; the fix
+    # (>=5.1.0) is outside that version range. For 4.1.3, the affected
+    # AVX-512 backend requires nightly; CI uses stable.
+    # Revisit when age can resolve a patched version.
+    # https://rustsec.org/advisories/RUSTSEC-2026-0620
+    "RUSTSEC-2026-0620",
 ]
